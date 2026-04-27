@@ -1,0 +1,157 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter App</title>
+    <link rel="stylesheet" href="counter-styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Counter App</h1>
+        <div class="counter-display">
+            <span id="counter-value">0</span>
+        </div>
+        <div class="button-group">
+            <button id="decrease-btn" class="btn">Decrease</button>
+            <button id="reset-btn" class="btn btn-reset">Reset</button>
+            <button id="increase-btn" class="btn">Increase</button>
+        </div>
+    </div>
+    <script src="counter-script.js"></script>
+</body>
+</html>
+```
+
+Create `counter-styles.css`:
+
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    padding: 3rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 2rem;
+}
+
+.counter-display {
+    font-size: 5rem;
+    font-weight: bold;
+    margin: 2rem 0;
+    color: #667eea;
+}
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #667eea;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-reset {
+    background: #e74c3c;
+}
+
+.btn-reset:hover {
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+```
+
+Create `counter-script.js`:
+
+```javascript
+// Select elements
+const counterValue = document.getElementById('counter-value');
+const decreaseBtn = document.getElementById('decrease-btn');
+const resetBtn = document.getElementById('reset-btn');
+const increaseBtn = document.getElementById('increase-btn');
+
+// Initialize counter
+let count = 0;
+
+// Function to update display
+function updateDisplay() {
+    counterValue.textContent = count;
+    
+    // Change color based on value
+    if (count > 0) {
+        counterValue.style.color = '#2ecc71'; // Green for positive
+    } else if (count < 0) {
+        counterValue.style.color = '#e74c3c'; // Red for negative
+    } else {
+        counterValue.style.color = '#667eea'; // Purple for zero
+    }
+}
+
+// Event listeners
+decreaseBtn.addEventListener('click', () => {
+    count--;
+    updateDisplay();
+});
+
+resetBtn.addEventListener('click', () => {
+    count = 0;
+    updateDisplay();
+});
+
+increaseBtn.addEventListener('click', () => {
+    count++;
+    updateDisplay();
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowUp') {
+        count++;
+        updateDisplay();
+    } else if (event.key === 'ArrowDown') {
+        count--;
+        updateDisplay();
+    } else if (event.key === 'r' || event.key === 'R') {
+        count = 0;
+        updateDisplay();
+    }
+});
+
+console.log('Counter app initialized!');
+```
